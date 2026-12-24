@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Quran Reader Bangla",
+    "slug": "p4eb72bb2564c4a979112b76b96b7398f",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p4eb72bb2564c4a979112b76b96b7398f",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.quranreaderbangla.v47m82"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.quranreaderbangla.v47m82"
+    }
+  }
+}
