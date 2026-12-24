@@ -2,41 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. iOS system colors, with the
-   accents from Apple's increased-contrast set and a darker light muted text so every pairing clears 4.5:1. */
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. The publisher's teal bar, white
+   pages on a gray ground; night mode keeps the same roles on a deep green-black. */
 @layer base {
   :root {
-    --background: 242 242 247;
-    --foreground: 0 0 0;
+    --background: 238 238 238;
+    --foreground: 28 28 28;
     --card: 255 255 255;
-    --card-foreground: 0 0 0;
-    --primary: 0 64 221;
+    --card-foreground: 28 28 28;
+    --primary: 0 105 92;
     --primary-foreground: 255 255 255;
-    --secondary: 229 229 234;
-    --secondary-foreground: 0 0 0;
-    --muted: 229 229 234;
-    --muted-foreground: 92 92 97;
-    --destructive: 215 0 21;
+    --secondary: 227 239 237;
+    --secondary-foreground: 28 28 28;
+    --muted: 228 228 228;
+    --muted-foreground: 97 97 97;
+    --destructive: 198 40 40;
     --destructive-foreground: 255 255 255;
-    --border: 231 231 232;
-    --input: 229 229 234;
+    --border: 220 220 220;
+    --input: 241 241 241;
+    --header: 0 105 92;
+    --header-foreground: 255 255 255;
+    --header-muted: 168 212 206;
+    --star: 140 207 201;
   }
 
   .dark:root {
-    --background: 0 0 0;
-    --foreground: 255 255 255;
-    --card: 28 28 30;
-    --card-foreground: 255 255 255;
-    --primary: 64 156 255;
-    --primary-foreground: 0 0 0;
-    --secondary: 44 44 46;
-    --secondary-foreground: 255 255 255;
-    --muted: 44 44 46;
-    --muted-foreground: 152 152 157;
-    --destructive: 255 69 58;
-    --destructive-foreground: 0 0 0;
-    --border: 56 56 58;
-    --input: 44 44 46;
+    --background: 15 20 19;
+    --foreground: 236 239 238;
+    --card: 26 33 32;
+    --card-foreground: 236 239 238;
+    --primary: 92 196 183;
+    --primary-foreground: 5 33 29;
+    --secondary: 32 48 45;
+    --secondary-foreground: 236 239 238;
+    --muted: 37 45 44;
+    --muted-foreground: 155 166 164;
+    --destructive: 255 107 96;
+    --destructive-foreground: 26 0 0;
+    --border: 44 54 53;
+    --input: 34 42 41;
+    --header: 11 58 53;
+    --header-foreground: 255 255 255;
+    --header-muted: 143 187 181;
+    --star: 62 127 120;
   }
 }
 
