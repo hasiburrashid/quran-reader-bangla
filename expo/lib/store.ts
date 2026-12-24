@@ -7,16 +7,18 @@ import { type Mark, toggleMark } from "./bookmarks";
 const KEY = "quran-majid:v1";
 
 export type Appearance = "system" | "light" | "dark";
+export type ArFont = "indopak" | "uthmani";
 
 export interface AppState {
   appearance: Appearance;
+  arFont: ArFont;
   arSize: number;
   bnSize: number;
   bookmarks: Mark[];
   last: { surah?: Mark; para?: number; page?: number };
 }
 
-const defaults: AppState = { appearance: "system", arSize: 28, bnSize: 17, bookmarks: [], last: {} };
+const defaults: AppState = { appearance: "system", arFont: "indopak", arSize: 28, bnSize: 17, bookmarks: [], last: {} };
 
 let state: AppState = defaults;
 const listeners = new Set<() => void>();
@@ -59,6 +61,10 @@ export function useAppState(): AppState {
 export function setAppearance(appearance: Appearance) {
   colorScheme.set(appearance);
   update({ appearance });
+}
+
+export function setArFont(arFont: ArFont) {
+  update({ arFont });
 }
 
 export const SIZE = { ar: { min: 22, max: 44 }, bn: { min: 14, max: 26 } } as const;

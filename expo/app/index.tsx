@@ -11,6 +11,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
+import { ArText } from "@/components/app/ArText";
 import { BnText } from "@/components/app/BnText";
 import { Drawer } from "@/components/app/Drawer";
 import { GoToDialog } from "@/components/app/GoToDialog";
@@ -247,9 +248,7 @@ function SurahRow({ item, onPress }: { item: Surah; onPress: () => void }) {
           আয়াত - {bn(item.ayahs)}, {PLACE_LABEL[item.place]}
         </BnText>
       </View>
-      <Text className="text-foreground" style={{ fontSize: 24, lineHeight: 44, writingDirection: "rtl" }}>
-        {item.ar}
-      </Text>
+      <ArText size={22}>{item.ar}</ArText>
     </Row>
   );
 }

@@ -76,6 +76,9 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     AtTahreek: require("../assets/fonts/AtTahreek-Regular.ttf"),
     "AtTahreek-Bold": require("../assets/fonts/AtTahreek-Bold.ttf"),
+    // The publisher's two Arabic faces; the reader picks one in settings.
+    IndopakNaskh: require("../assets/fonts/IndopakNaskh.ttf"),
+    TraditionalArabic: require("../assets/fonts/TraditionalArabic.ttf"),
   });
 
   useEffect(() => {

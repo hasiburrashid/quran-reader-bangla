@@ -135,9 +135,7 @@ export default function SearchScreen() {
                 {item.ayah ? `, আয়াত ${bn(item.ayah)}` : ", তাফসীর"}
               </BnText>
               {result?.where === "ar" ? (
-                <Text className="text-foreground" style={{ fontSize: 24, lineHeight: 48, writingDirection: "rtl", textAlign: "right" }}>
-                  {item.text}
-                </Text>
+                <ArText size={24}>{item.text}</ArText>
               ) : (
                 <BnText size={17}>{item.text}</BnText>
               )}

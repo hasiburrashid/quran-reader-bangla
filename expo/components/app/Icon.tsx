@@ -31,6 +31,11 @@ const ICONS = {
   minus: ["minus", "remove"],
   plus: ["plus", "add"],
   check: ["checkmark", "check"],
+  play: ["play", "play_arrow"],
+  pin: ["pin", "push_pin"],
+  copy: ["doc.on.doc", "content_copy"],
+  share: ["square.and.arrow.up", "share"],
+  photo: ["photo", "image"],
 } as const satisfies Record<string, readonly [SFSymbol, AndroidSymbol]>;
 
 export type IconName = keyof typeof ICONS;
