@@ -70,13 +70,26 @@ function SurahScreen({ id, target }: { id: number; target: number }) {
           keyExtractor={(_, i) => String(i)}
           contentContainerStyle={{ paddingTop: 8, paddingBottom: insets.bottom + 16 }}
           ListHeaderComponent={
-            hasTranslation ? undefined : (
-              <View className="mx-inset mb-stack">
+            <View className="mx-inset mb-stack">
+              {content.meaning ? (
+                <BnText size={15} className="text-center text-muted-foreground">
+                  {content.meaning}
+                </BnText>
+              ) : null}
+              {content.opening ? (
+                <Text
+                  className="text-foreground"
+                  style={{ fontSize: arSize, lineHeight: Math.round(arSize * 2), writingDirection: "rtl", textAlign: "center" }}
+                >
+                  {content.opening}
+                </Text>
+              ) : null}
+              {hasTranslation ? null : (
                 <BnText size={14} className="text-muted-foreground">
                   এই সূরার অনুবাদ এখনো যোগ করা হয়নি।
                 </BnText>
-              </View>
-            )
+              )}
+            </View>
           }
           renderItem={({ item, index }) => {
             const number = index + 1;

@@ -42,5 +42,12 @@ test("a bookmark toggles on and off", () => {
 });
 
 test("Arabic search ignores vowel marks", () => {
-  expect(search("الحمد", "ar")).toEqual([{ surah: 1, ayah: 2, text: CONTENT[1]!.ayahs[1]!.ar }]);
+  expect(search("الحمد", "ar")).toEqual([{ surah: 1, ayah: 1, text: CONTENT[1]!.ayahs[0]!.ar }]);
+});
+
+test("Fatiha carries the publisher's translation under their ayah numbers", () => {
+  const ayahs = CONTENT[1]!.ayahs;
+  expect(ayahs[0]!.bn).toBe("যাবতীয় প্রশংসা আল্লাহর জন্য, যিনি জগত সমূহের প্রতিপালক।");
+  expect(ayahs[6]!.bn).toBe("তাদের পথ নয়, যারা অভিশপ্ত ও পথভ্রষ্ট হয়েছে। (আমীন! -তুমি কবুল কর!)");
+  expect(search("সরল পথ", "bn").map((h) => h.ayah)).toEqual([5]);
 });
