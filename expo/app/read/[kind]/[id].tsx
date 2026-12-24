@@ -156,7 +156,7 @@ function ParaScreen({ para }: { para: number }) {
   return (
     <View className="flex-1 bg-background">
       <TopBar title={`পারা ${bn(para)}`} />
-      <Note text={`এই পারা শুরু হয়েছে ${info?.bn ?? ""} সূরার ${bn(startAyah)} নং আয়াত থেকে। পারা ধরে পড়ার লেখা এখনো যোগ করা হয়নি।`}>
+      <Note text={`এই পারা শুরু হয়েছে ${info?.bn ?? ""}, আয়াত ${bn(startAyah)} থেকে। পারা ধরে পড়ার লেখা এখনো যোগ করা হয়নি।`}>
         <OpenButton
           label={`${info?.bn ?? ""} খুলুন`}
           onPress={() => router.push({ pathname: "/read/[kind]/[id]", params: { kind: "surah", id: String(startSurah), ayah: String(startAyah) } })}

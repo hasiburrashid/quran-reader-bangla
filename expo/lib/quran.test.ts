@@ -51,3 +51,8 @@ test("Fatiha carries the publisher's translation under their ayah numbers", () =
   expect(ayahs[6]!.bn).toBe("তাদের পথ নয়, যারা অভিশপ্ত ও পথভ্রষ্ট হয়েছে। (আমীন! -তুমি কবুল কর!)");
   expect(search("সরল পথ", "bn").map((h) => h.ayah)).toEqual([5]);
 });
+
+test("surah names carry সূরা in front, with no আল- and no hyphen", () => {
+  expect(surah(1)?.bn).toBe("সূরা ফাতিহা");
+  expect(SURAHS.every((s) => s.bn.startsWith("সূরা ") && !s.bn.includes("-") && !s.bn.startsWith("সূরা আল "))).toBe(true);
+});

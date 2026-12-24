@@ -77,7 +77,7 @@ export function GoToDialog({ open, onClose }: { open: boolean; onClose: () => vo
             </View>
             {tooFar && chosen ? (
               <BnText size={14} className="mt-stack text-destructive">
-                {chosen.bn} সূরায় আয়াত {bn(chosen.ayahs)}টি
+                {chosen.bn}: আয়াত {bn(chosen.ayahs)}টি
               </BnText>
             ) : null}
             <FlatList
