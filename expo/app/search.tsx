@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { ArText } from "@/components/app/ArText";
 import { BN_FONT, BnText } from "@/components/app/BnText";
 import { TopBar } from "@/components/app/TopBar";
 import { bn } from "@/lib/bn";
