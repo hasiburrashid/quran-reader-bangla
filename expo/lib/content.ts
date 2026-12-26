@@ -1,5 +1,5 @@
-// The text the app reads from. Arabic is the Quran's own text; `bn` (translation) and `tafsir` are the publisher's
-// and are left empty until they supply them. Nothing here is ever written on their behalf.
+// The text the app reads from. Arabic is the Quran's own text; `bn` (translation) is the publisher's and is left
+// empty until they supply it; their tafsir is in lib/tafsir. Nothing here is ever written on their behalf.
 
 export interface Ayah {
   ar: string;
@@ -8,8 +8,6 @@ export interface Ayah {
 }
 
 export interface SurahContent {
-  /** The publisher's Bangla meaning of the surah's name. */
-  meaning?: string;
   /** The publisher's line under the name: where the surah came down and its place among the surahs. */
   note?: string;
   /** The publisher's counts for the surah. */
@@ -21,13 +19,10 @@ export interface SurahContent {
   /** The publisher's translation of the opening. */
   openingBn?: string;
   ayahs: Ayah[];
-  /** The publisher's tafsir for the surah, one entry per paragraph. */
-  tafsir?: string[];
 }
 
 export const CONTENT: Partial<Record<number, SurahContent>> = {
   1: {
-    meaning: "মুখবন্ধ",
     note: "মক্কায় অবতীর্ণ প্রথম পূর্ণাঙ্গ সূরা",
     ruku: 1,
     words: 25,

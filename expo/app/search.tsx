@@ -37,7 +37,7 @@ export default function SearchScreen() {
   };
   const open = (hit: Hit) =>
     hit.ayah === 0
-      ? router.push({ pathname: "/tafsir/[id]", params: { id: String(hit.surah) } })
+      ? router.push({ pathname: "/tafsir/[id]", params: { id: String(hit.surah), block: String(hit.block ?? 0) } })
       : router.push({ pathname: "/read/[kind]/[id]", params: { kind: "surah", id: String(hit.surah), ayah: String(hit.ayah) } });
 
   const available = hasText(where);

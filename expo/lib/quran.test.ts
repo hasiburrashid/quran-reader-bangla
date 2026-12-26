@@ -3,8 +3,11 @@ import { expect, test } from "bun:test";
 import { bn, parseNumber } from "./bn";
 import { isMarked, toggleMark } from "./bookmarks";
 import { CONTENT } from "./content";
-import { PARA_STARTS, SURAHS, surah } from "./quran";
-import { search } from "./search";
+import { PARA_STARTS, SURAHS, surah, surahTitle } from "./quran";
+import { excerpt, search } from "./search";
+import { clampSize, DEFAULT_SIZE, SIZE } from "./sizes";
+import { SURAH_ART } from "./surahArt";
+import { plainText, TAFSIR, tafsirStart } from "./tafsir";
 
 test("the mushaf has 114 surahs and 6236 ayahs", () => {
   expect(SURAHS.length).toBe(114);
@@ -52,7 +55,42 @@ test("Fatiha carries the publisher's translation under their ayah numbers", () =
   expect(search("সরল পথ", "bn").map((h) => h.ayah)).toEqual([5]);
 });
 
-test("surah names carry সূরা in front, with no আল- and no hyphen", () => {
+test("surah names are the publisher's, with সূরা in front and the meaning in brackets after", () => {
   expect(surah(1)?.bn).toBe("সূরা ফাতিহা");
-  expect(SURAHS.every((s) => s.bn.startsWith("সূরা ") && !s.bn.includes("-") && !s.bn.startsWith("সূরা আল "))).toBe(true);
+  expect(surah(2)?.bn).toBe("সূরা বাক্বারাহ");
+  expect(surah(114)?.bn).toBe("সূরা নাস");
+  expect(SURAHS.every((s) => s.bn.startsWith("সূরা ") && s.bn === s.bn.trim())).toBe(true);
+  expect(surahTitle(surah(1)!)).toBe("সূরা ফাতিহা (মুখবন্ধ)");
+  expect(surahTitle(surah(10)!)).toBe("সূরা ইউনুস (নবী ইউনুস (আঃ))");
+  expect(surahTitle(surah(32)!)).toBe("সূরা সাজদাহ");
+});
+
+test("text starts at Bangla 23 and Arabic 24", () => {
+  expect(DEFAULT_SIZE).toEqual({ ar: 24, bn: 23 });
+  expect(clampSize("bn", 23)).toBe(23);
+  expect(clampSize("ar", 24)).toBe(24);
+  expect(clampSize("bn", 99)).toBe(SIZE.bn.max);
+});
+
+test("every surah has its calligraphy", () => {
+  expect(SURAHS.every((s) => SURAH_ART[s.id] !== undefined)).toBe(true);
+});
+
+test("Fatiha's tafsir opens at each ayah and keeps its 66 footnotes in order", () => {
+  const doc = TAFSIR[1]!;
+  expect(doc.notes.length).toBe(66);
+  const marks = doc.blocks.flatMap((b) => b.s.flatMap((s) => (s.n === undefined ? [] : [s.n])));
+  expect(marks).toEqual(Array.from({ length: 66 }, (_, i) => i + 1));
+  const starts = [0, 1, 2, 3, 4, 5, 6, 7].map((a) => tafsirStart(doc, a));
+  expect(starts.every((at, i) => at > 0 && (i === 0 || at > starts[i - 1]!))).toBe(true);
+  expect(plainText(doc.blocks[tafsirStart(doc, 3)]!.s).startsWith("(৩)")).toBe(true);
+  expect(tafsirStart(doc, 99)).toBe(0);
+});
+
+test("a tafsir search finds the paragraph and shows the words around the find", () => {
+  const hits = search("মুখবন্ধ বা ভূমিকার সূরা", "tafsir");
+  expect(hits.length).toBe(1);
+  expect(hits[0]!.block).toBe(6);
+  expect(hits[0]!.text).toContain("মুখবন্ধ বা ভূমিকার সূরা");
+  expect(excerpt("ক খ গ", 2, 1)).toBe("ক খ গ");
 });

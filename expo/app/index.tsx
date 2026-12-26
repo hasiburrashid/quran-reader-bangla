@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
+import { FlatList, Image, Pressable, useWindowDimensions, View } from "react-native";
 import Animated, {
   useAnimatedReaction,
   useAnimatedRef,
@@ -11,7 +11,6 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
-import { ArText } from "@/components/app/ArText";
 import { BnText } from "@/components/app/BnText";
 import { Drawer } from "@/components/app/Drawer";
 import { GoToDialog } from "@/components/app/GoToDialog";
@@ -24,6 +23,7 @@ import { bn } from "@/lib/bn";
 import type { Mark } from "@/lib/bookmarks";
 import { PAGE_COUNT, PARA_STARTS, PLACE_LABEL, surah, SURAHS, type Surah } from "@/lib/quran";
 import { setBookmarks, toggleBookmark, useAppState } from "@/lib/store";
+import { ART_HEIGHT, SURAH_ART } from "@/lib/surahArt";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -238,7 +238,11 @@ function QuranModule() {
   );
 }
 
+const ART_SHOWN = 42;
+
 function SurahRow({ item, onPress }: { item: Surah; onPress: () => void }) {
+  const c = useThemeColors();
+  const art = SURAH_ART[item.id];
   return (
     <Row label={item.bn} onPress={onPress}>
       <StarBadge value={item.id} />
@@ -248,7 +252,15 @@ function SurahRow({ item, onPress }: { item: Surah; onPress: () => void }) {
           আয়াত - {bn(item.ayahs)}, {PLACE_LABEL[item.place]}
         </BnText>
       </View>
-      <ArText size={22}>{item.ar}</ArText>
+      {art ? (
+        <Image
+          source={art.source}
+          accessibilityLabel={item.ar}
+          resizeMode="contain"
+          tintColor={c.foreground}
+          style={{ width: Math.round((art.width * ART_SHOWN) / ART_HEIGHT), height: ART_SHOWN }}
+        />
+      ) : null}
     </Row>
   );
 }
@@ -294,7 +306,7 @@ function BookmarksModule({ onOpenQuran }: { onOpenQuran: () => void }) {
       contentContainerStyle={{ paddingTop: 8, paddingBottom: insets.bottom + 16 }}
       ListEmptyComponent={
         <EmptyNote
-          text="কোনো আয়াত পড়ার সময় বুকমার্ক চিহ্নে চাপ দিলে তা এখানে জমা হবে।"
+          text="কোনো আয়াতের তিন ফোঁটা থেকে বুকমার্ক করলে তা এখানে জমা হবে।"
           action={{ label: "কুরআন খুলুন", onPress: onOpenQuran }}
         />
       }

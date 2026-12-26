@@ -1,37 +1,33 @@
 import { useLocalSearchParams } from "expo-router";
-import { ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { View } from "react-native";
 
 import { BnText } from "@/components/app/BnText";
+import { TafsirBody } from "@/components/app/TafsirBody";
 import { TopBar } from "@/components/app/TopBar";
 import { parseNumber } from "@/lib/bn";
-import { CONTENT } from "@/lib/content";
 import { surah } from "@/lib/quran";
-import { useAppState } from "@/lib/store";
+import { TAFSIR, tafsirStart } from "@/lib/tafsir";
 
 export default function TafsirScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const insets = useSafeAreaInsets();
-  const { bnSize } = useAppState();
+  const { id, ayah, block } = useLocalSearchParams<{ id: string; ayah?: string; block?: string }>();
   const info = surah(parseNumber(id ?? ""));
-  const paragraphs = info ? (CONTENT[info.id]?.tafsir ?? []) : [];
+  const doc = info ? TAFSIR[info.id] : undefined;
+  const atBlock = parseNumber(block ?? "");
+  const atAyah = parseNumber(ayah ?? "");
+  const start = !doc ? 0 : !Number.isNaN(atBlock) ? Math.min(atBlock, doc.blocks.length - 1) : Number.isNaN(atAyah) ? 0 : tafsirStart(doc, atAyah);
 
   return (
     <View className="flex-1 bg-background">
-      <TopBar title={info ? `তাফসীর: ${info.bn}` : "তাফসীর"} />
-      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 20, gap: 12 }}>
-        {paragraphs.length > 0 ? (
-          paragraphs.map((text, i) => (
-            <BnText key={i} size={bnSize}>
-              {text}
-            </BnText>
-          ))
-        ) : (
-          <BnText size={17} className="pt-group text-center text-muted-foreground">
+      <TopBar title={info ? `তাফসীর : ${info.bn}` : "তাফসীর"} />
+      {doc ? (
+        <TafsirBody doc={doc} start={start} />
+      ) : (
+        <View className="px-margin pt-pause">
+          <BnText size={17} className="text-center text-muted-foreground">
             এই সূরার তাফসীর এখনো যোগ করা হয়নি।
           </BnText>
-        )}
-      </ScrollView>
+        </View>
+      )}
     </View>
   );
 }

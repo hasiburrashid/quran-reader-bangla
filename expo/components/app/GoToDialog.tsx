@@ -5,10 +5,13 @@ import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet,
 import { bn, parseNumber } from "@/lib/bn";
 import { SURAHS } from "@/lib/quran";
 import { useThemeColors } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
 import { BN_FONT, BnText } from "./BnText";
 
-/** Jump to a surah and ayah, or to that surah's tafsir. */
+const ROW = "min-h-[44px] flex-row items-center px-stack";
+
+/** Jump to a surah and ayah, or to that ayah's tafsir: the surahs on the left, the chosen surah's ayahs on the right. */
 export function GoToDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const c = useThemeColors();
   const router = useRouter();
@@ -24,6 +27,7 @@ export function GoToDialog({ open, onClose }: { open: boolean; onClose: () => vo
   }, [query]);
 
   const chosen = list.find((s) => s.id === picked) ?? list[0];
+  const ayahs = useMemo(() => Array.from({ length: chosen?.ayahs ?? 0 }, (_, i) => i + 1), [chosen]);
   const typed = parseNumber(ayahText);
   const ayah = Number.isNaN(typed) ? 1 : typed;
   const tooFar = chosen !== undefined && (ayah < 1 || ayah > chosen.ayahs);
@@ -36,8 +40,9 @@ export function GoToDialog({ open, onClose }: { open: boolean; onClose: () => vo
   const go = (to: "surah" | "tafsir") => {
     if (!chosen || tooFar) return;
     close();
-    if (to === "tafsir") router.push({ pathname: "/tafsir/[id]", params: { id: String(chosen.id) } });
-    else router.push({ pathname: "/read/[kind]/[id]", params: { kind: "surah", id: String(chosen.id), ayah: String(ayah) } });
+    if (to === "tafsir") {
+      router.push({ pathname: "/tafsir/[id]", params: Number.isNaN(typed) ? { id: String(chosen.id) } : { id: String(chosen.id), ayah: String(ayah) } });
+    } else router.push({ pathname: "/read/[kind]/[id]", params: { kind: "surah", id: String(chosen.id), ayah: String(ayah) } });
   };
 
   const field = {
@@ -72,7 +77,7 @@ export function GoToDialog({ open, onClose }: { open: boolean; onClose: () => vo
                 placeholder="আয়াত"
                 placeholderTextColor={c.mutedForeground}
                 keyboardType="number-pad"
-                style={[field, { width: 96 }]}
+                style={[field, { width: 84 }]}
               />
             </View>
             {tooFar && chosen ? (
@@ -80,37 +85,60 @@ export function GoToDialog({ open, onClose }: { open: boolean; onClose: () => vo
                 {chosen.bn}: আয়াত {bn(chosen.ayahs)}টি
               </BnText>
             ) : null}
-            <FlatList
-              data={list}
-              keyExtractor={(s) => String(s.id)}
-              keyboardShouldPersistTaps="handled"
-              style={{ height: 264, marginTop: 12 }}
-              ListEmptyComponent={
-                <View className="p-inset">
-                  <BnText size={15} className="text-center text-muted-foreground">
-                    এই নামে কোনো সূরা নেই
-                  </BnText>
-                </View>
-              }
-              renderItem={({ item }) => {
-                const selected = item.id === chosen?.id;
-                return (
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityState={{ selected }}
-                    onPress={() => setPicked(item.id)}
-                    className={selected ? "min-h-[44px] flex-row items-center bg-secondary px-inset" : "min-h-[44px] flex-row items-center px-inset active:bg-secondary"}
-                  >
-                    <BnText size={17} className="flex-1">
-                      {bn(item.id)}. {item.bn}
+            <View className="mt-item flex-row gap-inset" style={{ height: 264 }}>
+              <FlatList
+                data={list}
+                keyExtractor={(s) => String(s.id)}
+                keyboardShouldPersistTaps="handled"
+                style={{ flex: 1 }}
+                ListEmptyComponent={
+                  <View className="p-inset">
+                    <BnText size={15} className="text-center text-muted-foreground">
+                      এই নামে কোনো সূরা নেই
                     </BnText>
-                    <BnText size={15} className="text-muted-foreground">
-                      {bn(item.ayahs)}
-                    </BnText>
-                  </Pressable>
-                );
-              }}
-            />
+                  </View>
+                }
+                renderItem={({ item }) => {
+                  const selected = item.id === chosen?.id;
+                  return (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityState={{ selected }}
+                      onPress={() => {
+                        setPicked(item.id);
+                        setAyahText("");
+                      }}
+                      className={cn(ROW, selected ? "bg-secondary" : "active:bg-secondary")}
+                    >
+                      <BnText size={17} className="flex-1">
+                        {bn(item.id)}. {item.bn}
+                      </BnText>
+                    </Pressable>
+                  );
+                }}
+              />
+              <FlatList
+                key={chosen?.id ?? 0}
+                data={ayahs}
+                keyExtractor={String}
+                keyboardShouldPersistTaps="handled"
+                style={{ width: 84, flexGrow: 0 }}
+                renderItem={({ item }) => {
+                  const selected = item === ayah;
+                  return (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`আয়াত ${bn(item)}`}
+                      accessibilityState={{ selected }}
+                      onPress={() => setAyahText(bn(item))}
+                      className={cn(ROW, "justify-center", selected ? "bg-secondary" : "active:bg-secondary")}
+                    >
+                      <BnText size={17}>{bn(item)}</BnText>
+                    </Pressable>
+                  );
+                }}
+              />
+            </View>
             <View className="mt-item flex-row justify-between">
               <Pressable accessibilityRole="button" onPress={() => go("tafsir")} className="min-h-[48px] justify-center px-item active:opacity-60">
                 <BnText size={17} className="text-primary">

@@ -3,8 +3,11 @@ import { colorScheme } from "nativewind";
 import { useSyncExternalStore } from "react";
 
 import { type Mark, toggleMark } from "./bookmarks";
+import { clampSize, DEFAULT_SIZE, SIZE } from "./sizes";
 
-const KEY = "quran-majid:v1";
+export { SIZE };
+
+const KEY = "quran-majid:v2";
 
 export type Appearance = "system" | "light" | "dark";
 export type ArFont = "indopak" | "uthmani";
@@ -18,7 +21,7 @@ export interface AppState {
   last: { surah?: Mark; para?: number; page?: number };
 }
 
-const defaults: AppState = { appearance: "system", arFont: "indopak", arSize: 28, bnSize: 17, bookmarks: [], last: {} };
+const defaults: AppState = { appearance: "system", arFont: "indopak", arSize: DEFAULT_SIZE.ar, bnSize: DEFAULT_SIZE.bn, bookmarks: [], last: {} };
 
 let state: AppState = defaults;
 const listeners = new Set<() => void>();
@@ -67,10 +70,8 @@ export function setArFont(arFont: ArFont) {
   update({ arFont });
 }
 
-export const SIZE = { ar: { min: 22, max: 44 }, bn: { min: 14, max: 26 } } as const;
-
 export function setTextSize(kind: "ar" | "bn", size: number) {
-  const clamped = Math.min(SIZE[kind].max, Math.max(SIZE[kind].min, size));
+  const clamped = clampSize(kind, size);
   update(kind === "ar" ? { arSize: clamped } : { bnSize: clamped });
 }
 
